@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>送髋跑 — 4本书构建的跑姿技术体系</title>
+    <meta name="description" content="从《无伤跑法2》到《短跨力学》，4位作者、4个视角，拼出送髋跑的完整图景。原理→传导→应用→边界，系统掌握髋驱动跑步技术。">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --color-bg: #0a0a0a;
+            --color-surface: #111111;
+            --color-surface-2: #1a1a1a;
+            --color-border: #2a2a2a;
+            --color-text: #e8e8e8;
+            --color-text-muted: #888888;
+            --color-accent: #f97316;
+            --color-accent-light: #fb923c;
+            --color-green: #22c55e;
+            --color-red: #ef4444;
+            --color-blue: #3b82f6;
+            --font-serif: 'Noto Serif SC', serif;
+            --font-sans: 'Noto Sans SC', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-bg);
+            color: var(--color-text);
+            line-height: 1.8;
+            font-size: 16px;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            padding: 0 2rem;
+        }
+
+        .nav-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 60px;
+        }
+
+        .nav-logo {
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: 1.2rem;
+            color: var(--color-accent);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--color-text-muted);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-text);
+        }
+
+        /* Hero */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(ellipse at 30% 50%, rgba(249, 115, 22, 0.08) 0%, transparent 50%),
+                        radial-gradient(ellipse at 70% 50%, rgba(59, 130, 246, 0.05) 0%, transparent 50%);
+            animation: heroGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroGlow {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-5%, 3%); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border: 1px solid var(--color-accent);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: var(--color-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        .hero h1 {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 6vw, 5rem);
+            font-weight: 900;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.03em;
+        }
+
+        .hero h1 .accent {
+            color: var(--color-accent);
+        }
+
+        .hero-sub {
+            font-size: 1.15rem;
+            color: var(--color-text-muted);
+            max-width: 650px;
+            margin: 0 auto 3rem;
+            line-height: 1.9;
+            font-weight: 300;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--color-accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            margin-top: 0.3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+        }
+
+        /* Section */
+        section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-num {
+            font-family: var(--font-serif);
+            font-size: 0.85rem;
+            color: var(--color-accent);
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--color-text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background: var(--color-accent);
+            margin: 0 auto 2rem;
+        }
+
+        /* Book Cards */
+        .books-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .book-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .book-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--color-accent);
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s;
+        }
+
+        .book-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .book-card:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .book-tag {
+            display: inline-block;
+            padding: 0.2rem 0.6rem;
+            background: rgba(249, 115, 22, 0.1);
+            color: var(--color-accent);
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .book-card h3 {
+            font-family: var(--font-serif);
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.3rem;
+            line-height: 1.4;
+        }
+
+        .book-author {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .book-desc {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .book-highlight {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.5rem;
+            padding: 0.8rem;
+            background: var(--color-surface-2);
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+        }
+
+        .book-highlight-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--color-accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            color: #000;
+            font-weight: 700;
+            margin-top: 2px;
+        }
+
+        /* Principle Section */
+        .principles {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 4rem 3rem;
+            margin: 4rem 0;
+            border: 1px solid var(--color-border);
+        }
+
+        .principle-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .principle-item {
+            padding: 1.5rem;
+            border-left: 2px solid var(--color-accent);
+            padding-left: 1.5rem;
+        }
+
+        .principle-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+        }
+
+        .principle-item p {
+            font-size: 0.9rem;
+            color: var(--color-text-muted);
+            line-height: 1.8;
+        }
+
+        .principle-quote {
+            font-style: italic;
+            color: var(--color-accent-light);
+            font-size: 0.85rem;
+            margin-top: 0.8rem;
+            display: block;
+        }
+
+        /* Comparison Table */
+        .comparison-section {
+            margin: 4rem 0;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .comparison-table th {
+            background: var(--color-surface-2);
+            padding: 1rem 1.2rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--color-text-muted);
+            border-bottom: 2px solid var(--color-border);
+        }
+
+        .comparison-table td {
+            padding: 1rem 1.2rem;
+            border-bottom: 1px solid var(--color-border);
+            vertical-align: top;
+        }
+
+        .comparison-table tr:hover td {
+            background: var(--color-surface-2);
+        }
+
+        .tag-wrong {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--color-red);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .tag-right {
+            display: inline-block;
+            padding: 0.15rem 0.5rem;
+            background: rgba(34, 197, 94, 0.1);
+            color: var(--color-green);
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        /* Training Steps */
+        .training-steps {
+            counter-reset: step;
+        }
+
+        .step {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .step::before {
+            counter-increment: step;
+            content: counter(step);
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            background: var(--color-accent);
+            color: #000;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-serif);
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .step:not(:last-child)::after {
+            content: '';
+            position: absolute;
+            left: 23px;
+            top: 56px;
+            bottom: -20px;
+            width: 2px;
+            background: var(--color-border);
+        }
+
+        .step-content {
+            flex: 1;
+            padding-top: 0.5rem;
+        }
+
+        .step-content h4 {
+            font-family: var(--font-serif);
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-content .step-subtitle {
+            color: var(--color-text-muted);
+            font-size: 0.85rem;
+            margin-bottom: 1rem;
+        }
+
+        .step-exercises {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+        }
+
+        .exercise {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 8px;
+            padding: 1rem;
+        }
+
+        .exercise-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 0.3rem;
+        }
+
+        .exercise-detail {
+            font-size: 0.8rem;
+            color: var(--color-text-muted);
+            line-height: 1.6;
+        }
+
+        /* Mistakes Section */
+        .mistakes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .mistake-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            padding: 1.5rem;
+            border-left: 3px solid var(--color-red);
+        }
+
+        .mistake-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .mistake-card h4::before {
+            content: '✕';
+            color: var(--color-red);
+            font-weight: 700;
+        }
+
+        .mistake-card p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* Priority */
+        .priority-chain {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 3rem 0;
+            padding: 2rem;
+            background: var(--color-surface);
+            border-radius: 12px;
+            border: 1px solid var(--color-border);
+        }
+
+        .priority-item {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .priority-item.p1 { background: rgba(239, 68, 68, 0.1); color: var(--color-red); }
+        .priority-item.p2 { background: rgba(249, 115, 22, 0.1); color: var(--color-accent); }
+        .priority-item.p3 { background: rgba(59, 130, 246, 0.1); color: var(--color-blue); }
+        .priority-item.p4 { background: rgba(34, 197, 94, 0.1); color: var(--color-green); }
+
+        .priority-arrow {
+            color: var(--color-text-muted);
+            font-size: 1.2rem;
+        }
+
+        /* Visualization */
+        .visual-section {
+            background: var(--color-surface);
+            border-radius: 16px;
+            padding: 4rem 3rem;
+            margin: 4rem 0;
+            border: 1px solid var(--color-border);
+            text-align: center;
+        }
+
+        .visual-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .visual-item {
+            padding: 2rem 1.5rem;
+            border: 1px solid var(--color-border);
+            border-radius: 12px;
+            transition: all 0.3s;
+        }
+
+        .visual-item:hover {
+            border-color: var(--color-accent);
+            transform: translateY(-2px);
+        }
+
+        .visual-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .visual-item h4 {
+            font-family: var(--font-serif);
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .visual-item p {
+            font-size: 0.85rem;
+            color: var(--color-text-muted);
+            line-height: 1.7;
+        }
+
+        /* CTA */
+        .cta-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(180deg, transparent 0%, rgba(249, 115, 22, 0.03) 100%);
+        }
+
+        .cta-section h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.8rem, 3vw, 2.5rem);
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .cta-section p {
+            color: var(--color-text-muted);
+            max-width: 500px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: var(--color-accent);
+            color: #000;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .cta-btn:hover {
+            background: var(--color-accent-light);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(249, 115, 22, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 2rem;
+            border-top: 1px solid var(--color-border);
+            text-align: center;
+            color: var(--color-text-muted);
+            font-size: 0.8rem;
+        }
+
+        footer a {
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            section { padding: 4rem 1.5rem; }
+            .principles, .visual-section { padding: 2.5rem 1.5rem; }
+            .hero-stats { gap: 1.5rem; }
+            .priority-chain { flex-direction: column; }
+            .priority-arrow { transform: rotate(90deg); }
+            .step { gap: 1rem; }
+            .step::before { width: 40px; height: 40px; font-size: 1rem; }
+            .step:not(:last-child)::after { left: 19px; }
+        }
+
+        /* Scroll Animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <div class="nav-inner">
+        <a href="#" class="nav-logo">髋驱动</a>
+        <ul class="nav-links">
+            <li><a href="#books">书单</a></li>
+            <li><a href="#principles">原理</a></li>
+            <li><a href="#training">训练</a></li>
+            <li><a href="#practice">练习</a></li>
+            <li><a href="#mistakes">误区</a></li>
+        </ul>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <span class="hero-badge">跑步技术 · 4本书 · 1套体系</span>
+        <h1>送髋<span class="accent">跑</span></h1>
+        <p class="hero-sub">
+            从《无伤跑法2》的骨盆回旋原理，到《短跨力学》的前侧力学范式——
+            4位作者、4个视角，拼出送髋跑的完整图景。
+            <strong>送髋不是单一动作，而是一个因人而异、因速而异的系统工程。</strong>
+        </p>
+        <div class="hero-stats">
+            <div class="stat">
+                <div class="stat-num">4</div>
+                <div class="stat-label">本书深度拆解</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">12</div>
+                <div class="stat-label">周训练计划</div>
+            </div>
+            <div class="stat">
+                <div class="stat-num">9</div>
+                <div class="stat-label">专项练习动作</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Books Section -->
+<section id="books">
+    <div class="section-header fade-up">
+        <span class="section-num">01 — 送髋书单</span>
+        <h2>4本书，4个视角</h2>
+        <p>原理层 → 传导层 → 应用层 → 边界层，四层递进构建完整认知</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="books-grid">
+        <div class="book-card fade-up">
+            <span class="book-tag">原理层</span>
+            <h3>《无伤跑法2》</h3>
+            <p class="book-author">戴剑松 / 郑家轩 · 2021</p>
+            <p class="book-desc">国内少有的将"送髋"做大众通俗转化、单独设立完整章节的跑步著作。基于三万步以上大众跑者实测步态数据。</p>
+            <div class="book-highlight">
+                <span class="book-highlight-icon">→</span>
+                <span>送髋的本质是骨盆回旋运动所带来的抬腿幅度加大；区分真假送髋，先练硬件再练动作</span>
+            </div>
+        </div>
+
+        <div class="book-card fade-up">
+            <span class="book-tag">传导层</span>
+            <h3>《躯干跑步法》</h3>
+            <p class="book-author">金哲彦 · 2016</p>
+            <p class="book-desc">日本跑步教练的躯干驱动体系，将送髋转化为"骨盆的活动"，强调从站立、走路入手重建发力模式。</p>
+            <div class="book-highlight">
+                <span class="book-highlight-icon">→</span>
+                <span>肩胛骨→骨盆→腿的传导链路；摆臂是转髋的触发器，不用刻意扭腰</span>
+            </div>
+        </div>
+
+        <div class="book-card fade-up">
+            <span class="book-tag">应用层</span>
+            <h3>《小低高无伤跑》</h3>
+            <p class="book-author">石春健 · 2026</p>
+            <p class="book-desc">小步幅、低心率、高步频的超慢跑体系，明确送髋在跑步优先级中的位置——锦上添花，不是底线。</p>
+            <div class="book-highlight">
+                <span class="book-highlight-icon">→</span>
+                <span>低心率 > 小步幅 > 送髋 > 高步频；送髋幅度轻量化，反对大幅度刻意送髋</span>
+            </div>
+        </div>
+
+        <div class="book-card fade-up">
+            <span class="book-tag">边界层</span>
+            <h3>《短跨力学》</h3>
+            <p class="book-author">拉尔夫·曼恩 · 2018</p>
+            <p class="book-desc">精英短跑生物力学圣经，用实测数据推翻"最大速度靠后蹬送髋"的传统认知，建立前侧力学范式。</p>
+            <div class="book-highlight">
+                <span class="book-highlight-icon">→</span>
+                <span>最大速度阶段前侧下压主导，后蹬送髋作用有限；触地时间是速度核心指标</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Principles Section -->
+<section id="principles">
+    <div class="section-header fade-up">
+        <span class="section-num">02 — 底层原理</span>
+        <h2>四本书的共识</h2>
+        <p>不约而同，四位作者指向同一个核心</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="principles fade-up">
+        <div class="principle-grid">
+            <div class="principle-item">
+                <h4>共识一：不是扭腰顶胯</h4>
+                <p>四本书都明确反对"主动扭腰、大幅顶胯"。送髋是骨盆回旋+臀肌发力，不是腰部扭动。</p>
+                <span class="principle-quote">"送髋推的是臀部，不是腰部"——《无伤跑法2》</span>
+            </div>
+            <div class="principle-item">
+                <h4>共识二：是结果不是起点</h4>
+                <p>送髋是身体能力提升后的自然呈现，不是一上来就要刻意练习的动作。先练硬件，再学动作。</p>
+                <span class="principle-quote">"先唤醒躯干肌肉，再迁移到跑步"——《躯干跑步法》</span>
+            </div>
+            <div class="principle-item">
+                <h4>共识三：必须匹配速度</h4>
+                <p>低速下刻意送髋只会破坏跑姿。送髋是有速度门槛的高级技术，不是所有配速都适用。</p>
+                <span class="principle-quote">"一切脱离速度去讨论送髋是不现实的"——《无伤跑法2》</span>
+            </div>
+            <div class="principle-item">
+                <h4>共识四：因人而异的妥协</h4>
+                <p>不存在普适完美动作模板。冠军模型是参考基准，不是强制标准；技术优化是有智慧的妥协。</p>
+                <span class="principle-quote">"不存在完美的技术，训练是一场有智慧的妥协"——《短跨力学》</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Comparison Table -->
+    <div class="comparison-section fade-up">
+        <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 1rem;">送髋的四大底层原理</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>原理</th>
+                    <th>机制</th>
+                    <th>来源</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>骨盆回旋增加步幅</strong></td>
+                    <td>骨盆绕支撑腿髋关节做向前回旋、倾转复合运动，间接放大大腿前摆幅度</td>
+                    <td>《无伤跑法2》</td>
+                </tr>
+                <tr>
+                    <td><strong>肩胛-骨盆传导链</strong></td>
+                    <td>肩胛骨活动 → 同侧骨盆自然向前送出 → 大腿随骨盆前伸 → 脚落地</td>
+                    <td>《躯干跑步法》</td>
+                </tr>
+                <tr>
+                    <td><strong>髋带腿，不是腿带髋</strong></td>
+                    <td>支撑腿落地后臀部发力，把髋向前送出，依靠髋关节伸展带动下肢自然摆动</td>
+                    <td>《小低高》</td>
+                </tr>
+                <tr>
+                    <td><strong>前侧下压 vs 后侧蹬伸</strong></td>
+                    <td>最大速度阶段摆动腿在身体前侧快速下压触地，缩短触地时间</td>
+                    <td>《短跨力学》</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Priority Section -->
+<section>
+    <div class="section-header fade-up">
+        <span class="section-num">03 — 优先级</span>
+        <h2>送髋在跑步中的位置</h2>
+        <p>安全 > 效率 > 技术 > 表现</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="priority-chain fade-up">
+        <div class="priority-item p1">
+            <span>1</span>
+            <span>低心率</span>
+        </div>
+        <span class="priority-arrow">›</span>
+        <div class="priority-item p2">
+            <span>2</span>
+            <span>小步幅</span>
+        </div>
+        <span class="priority-arrow">›</span>
+        <div class="priority-item p3">
+            <span>3</span>
+            <span>送髋/跑姿</span>
+        </div>
+        <span class="priority-arrow">›</span>
+        <div class="priority-item p4">
+            <span>4</span>
+            <span>高步频</span>
+        </div>
+    </div>
+
+    <div style="max-width: 700px; margin: 2rem auto; text-align: center; color: var(--color-text-muted); font-size: 0.9rem; line-height: 1.8;">
+        <p>低心率是安全底线，不能为任何技术让步。小步幅是关节保护的基础约束。送髋是锦上添花的效率优化。高步频是良好跑姿之后的自然结果。</p>
+        <p style="margin-top: 1rem; color: var(--color-accent); font-weight: 600;">先跑得安全，再跑得省力，最后跑得快。</p>
+    </div>
+</section>
+
+<!-- Training Section -->
+<section id="training">
+    <div class="section-header fade-up">
+        <span class="section-num">04 — 训练路径</span>
+        <h2>12周系统训练计划</h2>
+        <p>从硬件建设到跑步迁移，四阶段递进</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="training-steps">
+        <div class="step fade-up">
+            <div class="step-content">
+                <h4>阶段一：基础建设</h4>
+                <p class="step-subtitle">第1-4周 · 建立髋关节活动度 + 臀肌激活</p>
+                <div class="step-exercises">
+                    <div class="exercise">
+                        <div class="exercise-name">髋屈肌拉伸</div>
+                        <div class="exercise-detail">每侧30秒×2组，解除久坐髋紧</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">90-90骨盆旋转</div>
+                        <div class="exercise-detail">每侧10次×2组，训练骨盆独立回旋</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">臀桥</div>
+                        <div class="exercise-detail">15次×3组，激活臀大肌伸髋力量</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">蚌式开合</div>
+                        <div class="exercise-detail">每侧15次×2组，强化臀中肌稳定骨盆</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step fade-up">
+            <div class="step-content">
+                <h4>阶段二：本体感受</h4>
+                <p class="step-subtitle">第5-8周 · 建立"髋带腿"的体感</p>
+                <div class="step-exercises">
+                    <div class="exercise">
+                        <div class="exercise-name">原地静态展髋</div>
+                        <div class="exercise-detail">10-15次，臀部发力把髋轻轻向前送出</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">摆臂带动转髋</div>
+                        <div class="exercise-detail">30-40秒×2组，感受骨盆自然旋转</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">躯干走路练习</div>
+                        <div class="exercise-detail">3-5分钟，肩胛带动骨盆，腿不主动跨</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">上台阶调动骨盆</div>
+                        <div class="exercise-detail">上楼梯时用骨盆带动大腿抬起</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step fade-up">
+            <div class="step-content">
+                <h4>阶段三：跑步迁移</h4>
+                <p class="step-subtitle">第9-12周 · 将送髋体感迁移到跑步中</p>
+                <div class="step-exercises">
+                    <div class="exercise">
+                        <div class="exercise-name">慢速跑感知</div>
+                        <div class="exercise-detail">很慢配速，专注感受肩胛→骨盆→腿</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">重心稳定练习</div>
+                        <div class="exercise-detail">不主观"送髋"，让骨盆回旋自然出现</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">疲劳矫正</div>
+                        <div class="exercise-detail">疲劳后主动降速，重新夹紧肩胛骨</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">腰部监测</div>
+                        <div class="exercise-detail">腰部酸痛→立即停止（腰椎代偿信号）</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step fade-up">
+            <div class="step-content">
+                <h4>阶段四：进阶提速</h4>
+                <p class="step-subtitle">12周后 · 速度匹配送髋</p>
+                <div class="step-exercises">
+                    <div class="exercise">
+                        <div class="exercise-name">配速6:00外</div>
+                        <div class="exercise-detail">不刻意追求送髋，优先低心率+小步幅</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">配速5:00-6:00</div>
+                        <div class="exercise-detail">送髋开始自然显现，关注髋带腿感觉</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">配速5:00内</div>
+                        <div class="exercise-detail">送髋成为效率优化手段</div>
+                    </div>
+                    <div class="exercise">
+                        <div class="exercise-name">竞技最大速度</div>
+                        <div class="exercise-detail">切换前侧力学，核心是缩短触地时间</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Practice Section -->
+<section id="practice">
+    <div class="section-header fade-up">
+        <span class="section-num">05 — 实操技巧</span>
+        <h2>踩线跑：3步找到送髋感觉</h2>
+        <p>从"腿驱动"到"髋驱动"的最快路径</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="visual-section fade-up">
+        <div class="visual-grid">
+            <div class="visual-item">
+                <div class="visual-icon">🔄</div>
+                <h4>核心原理</h4>
+                <p>跑步的力量源于髋关节的水平旋转。收窄两脚横向距离，髋部自然成为驱动力中心。</p>
+            </div>
+            <div class="visual-item">
+                <div class="visual-icon">🎯</div>
+                <h4>启动钥匙</h4>
+                <p>窄步距 → 腿部支撑减少 → 身体自动启动髋部旋转来维持平衡和前进。</p>
+            </div>
+            <div class="visual-item">
+                <div class="visual-icon">⚡</div>
+                <h4>踩线练习</h4>
+                <p>5分钟激活核心（170-180步频）→ 2分钟踩跑道线 → 放松感受髋部带动腿。</p>
+            </div>
+            <div class="visual-item">
+                <div class="visual-icon">💡</div>
+                <h4>想象法</h4>
+                <p>走扁带（踩同一条线）/ 旋转门（髋如旋转门）/ 腰间手电（光束随髋摆动）。</p>
+            </div>
+        </div>
+
+        <div style="margin-top: 3rem; padding: 1.5rem; background: var(--color-surface-2); border-radius: 12px; max-width: 600px; margin-left: auto; margin-right: auto;">
+            <p style="font-family: var(--font-serif); font-size: 1.1rem; color: var(--color-accent); font-style: italic; line-height: 1.8;">
+                "跑步送髋的精髓在于'顺势而为'。不要刻意去'转髋'，只需通过收窄步距，身体会自然启动髋部旋转。核心力量用到恰到好处，就能轻松找到那种流畅、省力的感觉。"
+            </p>
+        </div>
+    </div>
+
+    <!-- Comparison: Right vs Wrong -->
+    <div class="comparison-section fade-up">
+        <h3 style="font-family: var(--font-serif); font-size: 1.3rem; margin-bottom: 1rem;">正确 vs 错误模式</h3>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>对比维度</th>
+                    <th><span class="tag-wrong">✕ 腿驱动</span></th>
+                    <th><span class="tag-right">✓ 髋驱动</span></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>发力源</strong></td>
+                    <td>腿部发力，向下踩地</td>
+                    <td>髋关节水平旋转，带动腿</td>
+                </tr>
+                <tr>
+                    <td><strong>身体感觉</strong></td>
+                    <td>费力，腿酸</td>
+                    <td>轻松，有"弹出去"的感觉</td>
+                </tr>
+                <tr>
+                    <td><strong>步幅</strong></td>
+                    <td>依赖腿部主动跨步</td>
+                    <td>自然增加 5-8cm</td>
+                </tr>
+                <tr>
+                    <td><strong>核心作用</strong></td>
+                    <td>未被充分激活</td>
+                    <td>像橡皮筋一样被拉紧，协同发力</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<!-- Mistakes Section -->
+<section id="mistakes">
+    <div class="section-header fade-up">
+        <span class="section-num">06 — 常见误区</span>
+        <h2>送髋四大错误</h2>
+        <p>90%的跑者都在犯这些错</p>
+        <div class="divider"></div>
+    </div>
+
+    <div class="mistakes-grid">
+        <div class="mistake-card fade-up">
+            <h4>主动顶胯、扭屁股</h4>
+            <p>送髋是骨盆回旋+臀肌发力，不是腰部扭动。刻意扭动骨盆、顶胯是腰痛的首要原因。</p>
+        </div>
+        <div class="mistake-card fade-up">
+            <h4>所有配速都练送髋</h4>
+            <p>低速无送髋物理基础，强行练习破坏跑姿。配速6:00以外不刻意追求送髋。</p>
+        </div>
+        <div class="mistake-card fade-up">
+            <h4>送髋幅度越大越好</h4>
+            <p>大众跑者需要适度送髋，靠送髋拉大步幅会导致脚落在重心前方，形成刹车落地。</p>
+        </div>
+        <div class="mistake-card fade-up">
+            <h4>跑姿可以孤立练习</h4>
+            <p>跑姿是身体功能的外在表现。先练硬件（髋灵活+臀力量）再练动作，不要直接模仿高阶成品。</p>
+        </div>
+        <div class="mistake-card fade-up">
+            <h4>交叉步（Crossover）</h4>
+            <p>双脚过度交叉中线，导致膝盖和脚踝不适。踩线练习时注意不要过度交叉。</p>
+        </div>
+        <div class="mistake-card fade-up">
+            <h4>鸭子屁股（骨盆前倾）</h4>
+            <p>腰部非常累，无法有效收紧核心协同发力。微收尾骨，腰椎保持放松稳定。</p>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section">
+    <h2>开始你的送髋之旅</h2>
+    <p>先跑得安全，再跑得省力，最后跑得快。</p>
+    <a href="#training" class="cta-btn">查看12周训练计划</a>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>送髋跑 · 基于《无伤跑法2》《躯干跑步法》《小低高无伤跑》《短跨力学》提炼</p>
+    <p style="margin-top: 0.5rem;">Built with <a href="#">❤</a> · 2026</p>
+</footer>
+
+<!-- Scroll Animation Script -->
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+            }
+        });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+    // Smooth scroll for nav links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
